@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>API Estoque · Painel de testes</title><link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<aside class="sidebar">
+  <div class="brand"><div class="brand-mark">A</div><div><b>Armazém API</b><small>PAINEL DE DESENVOLVIMENTO</small></div></div>
+  <div class="nav-label">WORKSPACE</div>
+  <button class="nav active" data-page="overview"><span>▦</span> Visão geral</button>
+  <button class="nav" data-page="produtos"><span>▤</span> Produtos</button>
+  <button class="nav" data-page="expedicoes"><span>⇧</span> Expedições</button>
+  <div class="nav-label space">FERRAMENTAS</div>
+  <button class="nav" data-page="api"><span>⌘</span> Testador de rotas</button>
+  <div class="sidebar-bottom"><div class="status-dot"></div><div><b>API local</b><small id="side-status">Verificando conexão...</small></div></div>
+</aside>
+<main>
+<header><div><div class="eyebrow">DESENVOLVIMENTO / <span id="crumb">VISÃO GERAL</span></div><h1 id="page-title">Visão geral</h1></div><div class="header-right"><span class="api-pill"><i></i> <span id="api-status">Conectando à API</span></span><button class="icon-btn" id="refresh" title="Atualizar">↻</button></div></header>
+<section id="overview" class="page active">
+  <div class="welcome"><div><div class="eyebrow light">CENTRAL DE OPERAÇÕES</div><h2>Olá! Vamos testar sua API.</h2><p>Gerencie produtos, acompanhe expedições e faça requisições diretamente nas rotas do seu backend.</p></div><div class="welcome-art">⌁</div></div>
+  <div class="stats">
+    <article class="stat"><div class="stat-top"><span>Produtos cadastrados</span><span class="stat-icon">▤</span></div><strong id="stat-produtos">—</strong><small>Registros na API</small></article>
+    <article class="stat"><div class="stat-top"><span>Expedições</span><span class="stat-icon">⇧</span></div><strong id="stat-expedicoes">—</strong><small>Total de solicitações</small></article>
+    <article class="stat"><div class="stat-top"><span>Pendentes</span><span class="stat-icon amber">◷</span></div><strong id="stat-pendentes">—</strong><small>Aguardando expedição</small></article>
+    <article class="stat"><div class="stat-top"><span>Estoque baixo</span><span class="stat-icon red">!</span></div><strong id="stat-baixo">—</strong><small>Produtos no mínimo ou abaixo</small></article>
+  </div>
+  <div class="section-head"><div><h3>Acesso rápido</h3><p>Escolha uma área para começar os testes.</p></div></div>
+  <div class="quick-grid">
+    <button class="quick-card" data-go="produtos"><span class="quick-icon">▤</span><b>Gerenciar produtos</b><small>CRUD completo de produtos</small><span class="arrow">→</span></button>
+    <button class="quick-card" data-go="expedicoes"><span class="quick-icon violet">⇧</span><b>Gerenciar expedições</b><small>Solicitações e destinatários</small><span class="arrow">→</span></button>
+    <button class="quick-card" data-go="api"><span class="quick-icon green">⌘</span><b>Testador de rotas</b><small>Monte e envie requisições HTTP</small><span class="arrow">→</span></button>
+  </div>
+  <div class="section-head"><div><h3>Rotas disponíveis</h3><p>Endpoints identificados no backend.</p></div></div>
+  <div class="route-summary">
+    <div><b>Produtos</b><code> /produtos</code><span>GET · POST · GET /:id · PUT /:id · DELETE /:id</span></div>
+    <div><b>Expedições</b><code> /expedicoes</code><span>GET · POST · GET /:id · PUT /:id · DELETE /:id</span></div>
+  </div>
+</section>
+<section id="produtos" class="page">
+ <div class="toolbar"><div><p>Cadastre, consulte, edite e remova produtos.</p></div><button class="primary" id="new-produto">＋ Novo produto</button></div>
+ <div class="table-wrap"><table><thead><tr><th>ID</th><th>PRODUTO</th><th>CÓDIGO</th><th>ESTOQUE</th><th>ESTOQUE MÍNIMO</th><th>AÇÕES</th></tr></thead><tbody id="produtos-body"><tr><td colspan="6" class="empty">Carregando produtos...</td></tr></tbody></table></div>
+</section>
+<section id="expedicoes" class="page">
+ <div class="toolbar"><div><p>Consulte e gerencie as solicitações de expedição.</p></div><button class="primary" id="new-expedicao">＋ Nova expedição</button></div>
+ <div class="table-wrap"><table><thead><tr><th>ID</th><th>PRODUTO</th><th>DESTINATÁRIO</th><th>QUANTIDADE</th><th>DATA</th><th>STATUS</th><th>AÇÕES</th></tr></thead><tbody id="expedicoes-body"><tr><td colspan="7" class="empty">Carregando expedições...</td></tr></tbody></table></div>
+</section>
+<section id="api" class="page">
+ <div class="api-layout">
+  <div class="api-form panel">
+   <div class="panel-title"><div><h3>Construtor de requisição</h3><p>Configure os parâmetros e envie para o servidor.</p></div><span class="terminal-icon">⌘</span></div>
+   <label>MÉTODO HTTP</label><div class="request-line"><select id="method"><option>GET</option><option>POST</option><option>PUT</option><option>DELETE</option></select><input id="endpoint" value="/produtos" placeholder="/produtos ou /produtos/1"></div>
+   <div class="hint">Base URL: <code id="base-url"></code></div>
+   <label>BODY JSON <span class="optional">opcional para GET e DELETE</span></label>
+   <textarea id="request-body" spellcheck="false">{\n  "nome": "Teclado",\n  "codigo": "TEC-001",\n  "descricao": "Teclado USB",\n  "estoque": 20,\n  "estoqueMinimo": 5\n}</textarea>
+   <div class="request-actions"><button class="primary" id="send-request">▶ Enviar requisição</button><button class="secondary" id="clear-request">Limpar</button></div>
+   <div class="examples"><b>Exemplos rápidos</b><div><button data-example="GET|/produtos">Listar produtos</button><button data-example="GET|/expedicoes">Listar expedições</button><button data-example="GET|/produtos/1">Buscar produto #1</button><button data-example="GET|/expedicoes/1">Buscar expedição #1</button></div></div>
+  </div>
+  <div class="response panel"><div class="panel-title"><div><h3>Resposta</h3><p>Resultado retornado pelo backend.</p></div><span class="response-label" id="response-status">AGUARDANDO</span></div>
+   <div class="response-meta"><span id="response-time">— ms</span><button class="text-btn" id="copy-response">Copiar resposta</button></div>
+   <pre id="response-output"><span class="muted">// A resposta da requisição aparecerá aqui.</span></pre>
+  </div>
+ </div>
+ <div class="route-list panel"><div class="panel-title"><div><h3>Referência de endpoints</h3><p>Selecione uma rota para preencher o testador.</p></div></div><div id="endpoint-list"></div></div>
+</section>
+</main>
+<div class="toast" id="toast"></div>
+<div class="modal-backdrop" id="modal"><div class="modal"><div class="modal-head"><div><div class="eyebrow">FORMULÁRIO</div><h2 id="modal-title">Novo produto</h2></div><button class="icon-btn" id="close-modal">×</button></div><form id="entity-form"><div id="form-fields"></div><div class="modal-actions"><button type="button" class="secondary" id="cancel-modal">Cancelar</button><button class="primary" type="submit">Salvar</button></div></form></div></div>
+<script src="/app.js"></script>
+</body></html>

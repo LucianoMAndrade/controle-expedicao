@@ -1,16 +1,5 @@
-import express from "express"
+import { app } from './app.js'
 import { sequelize } from "./database.js"
-import { produtoRoutes } from "./routes/produtoRoutes.js";
-
-
-const app=express()
-app.use(express.json())
-
-app.use("/produtos",produtoRoutes)
-
-app.get("/",(requisicao,resposta)=>{
-    resposta.send("Funcionando")
-})
 
 async function iniciar() {
     try{
